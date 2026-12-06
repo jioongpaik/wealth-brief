@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Private Wealth Brief · Vol.21</title>
+<style>
+  :root{
+    --bg:#faf7f2;
+    --paper:#ffffff;
+    --ink:#1f1c18;
+    --ink-soft:#54504a;
+    --line:#e6e0d6;
+    --accent:#8a5a3b;
+    --accent-soft:#f1e6d8;
+    --good:#3d6b4f;
+    --warn:#a3552b;
+    --tag-bg:#efe9de;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Noto Serif KR","Georgia",serif;
+    line-height:1.62;
+    padding:0 0 64px 0;
+  }
+  .wrap{
+    max-width:720px;
+    margin:0 auto;
+    padding:40px 24px 0 24px;
+  }
+  header.masthead{
+    border-bottom:2px solid var(--ink);
+    padding-bottom:18px;
+    margin-bottom:28px;
+  }
+  .kicker{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin-bottom:8px;
+  }
+  h1{
+    font-size:26px;
+    line-height:1.3;
+    margin:0 0 10px 0;
+    font-weight:700;
+  }
+  .meta{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .headline-box{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-left:4px solid var(--accent);
+    padding:16px 18px;
+    margin-bottom:32px;
+    font-size:15px;
+    color:var(--ink);
+  }
+  .headline-box b{color:var(--accent);}
+  section{margin-bottom:34px;}
+  h2{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:13px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--ink);
+    border-bottom:1px solid var(--line);
+    padding-bottom:8px;
+    margin:0 0 16px 0;
+    display:flex;
+    align-items:baseline;
+    gap:8px;
+  }
+  h2 .num{color:var(--accent); font-weight:700;}
+  p{margin:0 0 12px 0; font-size:15px;}
+  .sub{font-size:13px; color:var(--ink-soft); margin-top:-6px; margin-bottom:14px; font-family:"Helvetica Neue",Arial,sans-serif;}
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:13px;
+    margin-bottom:10px;
+    background:var(--paper);
+  }
+  th,td{
+    text-align:left;
+    padding:9px 10px;
+    border-bottom:1px solid var(--line);
+    vertical-align:top;
+  }
+  th{
+    font-size:11px;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    font-weight:600;
+    border-bottom:1.5px solid var(--ink);
+  }
+  td.num{font-variant-numeric:tabular-nums; white-space:nowrap;}
+  .src{font-size:11px; color:#8a8378;}
+  .tag{
+    display:inline-block;
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:10.5px;
+    padding:2px 8px;
+    border-radius:10px;
+    background:var(--tag-bg);
+    color:var(--ink-soft);
+    margin-left:6px;
+  }
+  .tag.uncertain{background:#f6e6d8; color:var(--warn);}
+  .tag.good{background:#e3ede6; color:var(--good);}
+  .quadrant{
+    background:var(--paper);
+    border:1px solid var(--line);
+    padding:16px 18px;
+    margin-bottom:12px;
+  }
+  .quadrant .label{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:12px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin-bottom:6px;
+    font-weight:700;
+  }
+  ul{margin:0 0 12px 0; padding-left:20px;}
+  li{margin-bottom:6px; font-size:15px;}
+  .checklist{list-style:none; padding-left:0;}
+  .checklist li{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:10px 12px;
+    margin-bottom:8px;
+    font-size:14px;
+    display:flex;
+    gap:10px;
+  }
+  .checklist li::before{
+    content:"☐";
+    color:var(--accent);
+    font-size:16px;
+    flex-shrink:0;
+  }
+  .allocation{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin-bottom:10px;
+  }
+  .alloc-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    padding:14px 16px;
+  }
+  .alloc-card h3{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:12px;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    margin:0 0 8px 0;
+    color:var(--ink-soft);
+  }
+  .alloc-card .amt{font-size:20px; font-weight:700; margin-bottom:8px; font-family:"Helvetica Neue",Arial,sans-serif;}
+  .alloc-card ul{margin:0; padding-left:16px; font-family:"Helvetica Neue",Arial,sans-serif; font-size:12.5px; color:var(--ink-soft);}
+  .alloc-card li{margin-bottom:4px;}
+  .note-box{
+    background:var(--accent-soft);
+    border:1px solid var(--line);
+    padding:10px 14px;
+    font-size:13px;
+    color:var(--ink-soft);
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    margin-top:10px;
+  }
+  .quote{
+    font-style:italic;
+    border-left:3px solid var(--accent);
+    padding:6px 0 6px 16px;
+    color:var(--ink-soft);
+    font-size:14.5px;
+  }
+  .quote .attr{
+    display:block;
+    font-style:normal;
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:11.5px;
+    color:var(--accent);
+    margin-top:6px;
+  }
+  footer{
+    border-top:2px solid var(--ink);
+    padding-top:16px;
+    margin-top:40px;
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:11.5px;
+    color:var(--ink-soft);
+    line-height:1.7;
+  }
+  @media (max-width:480px){
+    .allocation{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <div class="kicker">Private Wealth Brief · 개인 리서치 노트</div>
+  <h1>2026년 12월 첫째 주 — 韓 한국은행이 11/26 금융통화위원회에서 기준금리를 3.00%→3.25%로 0.25%p 인상했습니다(올해 세 번째 인상, 2024년 11월 이후 2년來 최고). 美 12/9~10 FOMC는 이 브리프 발행 시점까지 결과가 나오지 않았고, 인상 베팅은 매체별로 85~98%까지 편차가 큰 상태입니다. 코스피는 12/1~2 양일 연속 상승 흐름(5,200대→5,340대 추정)을 보이며 11월 급락분을 일부 되돌렸습니다.</h1>
+  <div class="meta">
+    <span>Vol.21</span>
+    <span>발행일 2026-12-06</span>
+    <span>읽는 시간 약 2~3분</span>
+  </div>
+</header>
+
+<div class="headline-box">
+  <b>이번 주 한 줄:</b> 지난 호까지 3거래일째 공백이었던 한국은행 11/26 금융통화위원회 결과가 이번 검색으로 확인됐습니다<span class="tag good">결과 확인</span> — 기준금리를 3.00%에서 3.25%로 0.25%p 인상했고, 이는 올해 7월·8월에 이은 세 번째 인상입니다(10월은 두 차례 인상 효과를 살피기 위해 만장일치 동결). 한국은행은 동시에 올해 성장률 전망을 3.9%로, 내년(2027년) 전망을 4.1%로 상향했고, 물가 전망은 2026년 2.7%·2027년 2.4%·2028년 2.1%로 제시하며 신현송 총재는 "2028년에야 물가상승률이 목표 수준에 수렴할 것"이라고 밝혔습니다. 코스피는 12/1(4거래일째 상승, 5,200대 추정)·12/2(5거래일째 상승, 5,340대 추정) 외국인 순매수에 힘입어 올랐다는 보도가 확인됐으나, 정확한 공식 종가는 1차 자료 대조가 필요합니다<span class="tag uncertain">정확한 종가 미확인</span>. 반면 美 12/9~10 FOMC는 이 발행 시점까지 결과가 나오지 않은 상태로, 인상(0.25%p) 베팅은 2차 보도마다 85~98%로 큰 편차를 보이고 있습니다<span class="tag uncertain">출처 간 편차 매우 큼</span>. 美 10월 고용·CPI 이후 11월 지표는 이번 검색에서 2025년 11월 자료와 혼재돼 신뢰할 수 있는 수치를 확보하지 못했습니다<span class="tag uncertain">2026년 11월 美 CPI·고용 미확인</span>.
+</div>
+
+<section id="s1">
+  <h2><span class="num">01</span> 거시 스냅샷</h2>
+  <p class="sub">모든 수치는 검색 시점(2026-12-06) 기준 참고용 스냅샷이며, 향후 발표치로 갱신될 수 있습니다.</p>
+  <table>
+    <tr><th>지표</th><th>현재값</th><th>코멘트</th></tr>
+    <tr>
+      <td>한국 기준금리</td>
+      <td class="num">3.25%<br>(11/26 0.25%p 인상)<span class="tag good">확인됨</span></td>
+      <td>올해 세 번째 인상(7월·8월 인상 → 10월 동결 → 11/26 인상). 2024년 11월 이후 2년 만에 최고 수준. 성장률 전망 2026년 3.9%/2027년 4.1%로 상향, 물가는 2028년에야 목표 수렴 전망.</td>
+    </tr>
+    <tr>
+      <td>미 기준금리(FF)</td>
+      <td class="num">3.75~4.00%<br>(10/28 동결 유지)</td>
+      <td>다음 결정은 12/9~10(발표 시점은 발행일 기준 아직). 9명 중 2명이 인상 소수의견을 냈던 10월 회의 구도가 이어지는지가 관전 포인트입니다.</td>
+    </tr>
+    <tr>
+      <td>美 12/9~10 FOMC 인상(0.25%p) 확률</td>
+      <td class="num">매체별 85~98%<span class="tag uncertain">편차 매우 큼</span></td>
+      <td>11/27 보도는 98%, 10월 중순 보도는 90~94%로 제각각입니다. 모두 2차 경유 수치로, CME FedWatch 1차 페이지 직접 대조가 여전히 필요합니다.</td>
+    </tr>
+    <tr>
+      <td>美 장단기금리차(10Y-2Y)</td>
+      <td class="num">11/20 약 +29bp<br>11/30 약 +19bp<span class="tag uncertain">계산치</span></td>
+      <td>10년물 4.93%·2년물 4.74%(11/30 기준)로 역산한 수치입니다. 10일 만에 스프레드가 10bp 가까이 좁혀지며 플래트닝이 다시 진행 중이나, 역전(음수)까지는 아직 거리가 있습니다.</td>
+    </tr>
+    <tr>
+      <td>美 CPI·고용 (11월)</td>
+      <td class="num">미확인<span class="tag uncertain">2025년 자료와 혼재</span></td>
+      <td>이번 검색에서 2025년 11월 CPI(2.7%)·고용(+6.4만) 자료가 혼재되어 노출됐을 뿐, 신뢰할 수 있는 2026년 11월 수치는 확보하지 못했습니다. BLS 1차 발표로 재확인이 필요합니다.</td>
+    </tr>
+    <tr>
+      <td>코스피</td>
+      <td class="num">12/1 4거래일째 상승(5,200대 추정)<br>12/2 5거래일째 상승(5,340대 추정)</td>
+      <td>외국인 순매수 중심의 반등세로 보도되나, 정확한 공식 종가는 KRX 1차 자료 대조가 필요합니다<span class="tag uncertain">정확한 종가 미확인</span>. 11/17 저점(4,968.89) 이후 2주 넘게 반등이 이어지는 모습입니다.</td>
+    </tr>
+    <tr>
+      <td>원/달러</td>
+      <td class="num">12/1~3 구간 1,324~1,344원<br>KB 단기전망 1,323~1,335원</td>
+      <td>하나은행 일간자료 기준 12/1(시가 1,335.0·저가 1,324.0)→12/3(시가 1,328.5·저가 1,323.7)으로 소폭 하향 안정. 연말 거래량 감소·외국인 배당 역송금 수요가 일시적 상방 변동 요인으로 거론됩니다.</td>
+    </tr>
+  </table>
+</section>
+
+<section id="s2">
+  <h2><span class="num">02</span> 국면 판단 — 성장×물가 4사분면</h2>
+  <div class="quadrant">
+    <div class="label">현재 위치 추정</div>
+    <p>韓은 11/26 금통위 인상으로 "성장 재가속+물가 고착" 리플레이션 경계 국면이 공식적으로 확인됐습니다. 美는 FOMC 결과 발표 전으로 같은 국면의 연장선에 있되, 장단기금리차 플래트닝 재진행이 새로운 관찰 변수로 떠올랐습니다.</p>
+  </div>
+  <p>韓 쪽은 이번 주 가장 분명한 변화가 있었습니다. 금통위가 올해 세 번째로 기준금리를 올리면서(3.00%→3.25%) 성장률 전망까지 상향(2026년 3.9%)했는데, 동시에 물가 전망은 2028년에야 목표에 수렴한다고 밝혀 "성장은 강한데 물가는 더 오래 버틴다"는 구도가 공식화됐습니다. 코스피가 12월 들어 5거래일 연속 상승했다는 점도 이 국면 판단과 결이 맞습니다. 美 쪽은 FOMC 결과가 아직 나오지 않아 10월 동결 이후의 "성장 재가속+물가 고착" 연장선에 머물러 있으나, 10Y-2Y 금리차가 11/20 +29bp에서 11/30 +19bp로 열흘 만에 좁혀진 점은 향후 성장 둔화 우려가 다시 가격에 반영되기 시작했을 가능성을 시사해 주시가 필요합니다.</p>
+  <p><b>계좌별 함의:</b> RIA 계좌는 국내 상장 주식 + 국내 주식형 ETF/펀드(국내 비중 80%↑) + 예탁금(현금)으로만 투자 대상이 제한돼 있습니다. 지난 호까지 대기 배치를 미뤄온 핵심 이유였던 "금통위 결과 미확인"이 이번 주 해소된 만큼, 15주째 이월 중인 배치 실행 여부를 이제는 적극적으로 재검토할 시점입니다(아래 06 섹션). 다만 금리 인상 직후 구간은 밸류에이션 재평가 변동성이 커질 수 있어, 1차 분할 매수 원칙 자체는 유지하는 편이 합리적입니다. 금·채권 등 진짜 보험 자산은 이번 주도 RIA 밖 계좌에서만 쌓는 구조를 유지합니다.</p>
+</section>
+
+<section id="s3">
+  <h2><span class="num">03</span> 환(FX) 코멘트</h2>
+  <p>원/달러는 11월 중순 1,328~1,340원대에서 12월 들어 1,324~1,344원 구간으로 큰 방향 전환 없이 머물고 있습니다. KB의 단기 전망(1,323~1,335원)도 비슷한 레인지를 제시합니다. 방향을 가를 변수는 여전히 팽팽합니다 — 반도체 수출 호조에 따른 역내 달러 공급은 원화 강세 요인이지만, 韓 11/26 기준금리 인상으로 한·미 금리차가 좁혀진 점(韓 3.25% vs 美 3.75~4.00%)은 오히려 원화에 우호적인 신호로 해석될 여지가 있습니다. 반대로 美 12/9~10 FOMC에서 추가 인상이 확정되면 한·미 금리차가 다시 벌어지며 원화 약세 압력이 커질 수 있습니다. 연말 특유의 거래량 감소와 외국인 배당 역송금 수요도 일시적 상방 변동 요인으로 거론됩니다. 기보유 해외주식 4천만원의 환노출 관점에서는, 두 결과(FOMC)가 모두 나오기 전까지는 특별한 환헤지·환전 행동보다 레인지 내 관망이 합리적입니다. RIA 계좌 구조상 신규 해외 자산 매수는 여전히 대상이 아니므로, 이 코멘트는 기보유분 점검용입니다.</p>
+</section>
+
+<section id="s4">
+  <h2><span class="num">04</span> 부동산 데이터 체크 — 다산 GTX-B 심화, 관심지역 4곳</h2>
+  <p class="sub">이번 호 심화 주제: 다산신도시와 GTX-B의 실제 관계를 데이터로 다시 짚어봅니다.</p>
+  <p><b>다산 GTX-B 심화:</b> 이번 검색으로 확인된 가장 중요한 사실은, <b>다산신도시 자체에는 GTX-B 정차역이 없다</b>는 점입니다. GTX-B 정차가 확정된 남양주 역은 별내역·왕숙역·평내호평역·마석역 네 곳이며, 다산역에서 가장 가까운 GTX-B 역은 한 정거장 떨어진 별내역입니다<span class="tag uncertain">1차 자료 대조 필요</span>. 즉 다산 생활권의 GTX 수혜는 "직결"이 아니라 "별내선(지하철) 환승"을 거친 간접 수혜 구조입니다. 다산~별내역 구간은 2024년 8월 개통한 별내선(남양주~잠실 약 27분)으로 연결되며, LH는 별내역 환승센터 건립을 9월 초 착공해 2028년 3월 완공을 목표로 하고 있습니다(사업비 308억원). 한편 구리시는 별도로 갈매역 GTX-B 정차를 "선택이 아닌 필수"라며 정부에 정책 결정을 촉구하고 있으나 아직 확정되지 않았습니다<span class="tag uncertain">갈매역 정차 미확정</span>. GTX-B 재정구간 공정률은 이번 주도 3월말 기준 5.7%에서 갱신되지 않았습니다(15주 연속 갱신 없음)<span class="tag uncertain">15주 연속 미확인</span>. 데이터 리터러시 관점에서, 다산 매물의 "GTX 프리미엄" 서사는 별내역 접근성(도보·환승 시간)에 대한 검증이 선행되어야 하며, 실제 역이 들어서는 왕숙·별내·평내호평·마석과는 수혜 구조가 다르다는 점을 구분할 필요가 있습니다.</p>
+  <table>
+    <tr><th>지역</th><th>이번 주 신호</th></tr>
+    <tr>
+      <td>다산(GTX-B)</td>
+      <td>위 심화 내용 참고. 다산 자체 정차역 없음, 별내역 환승이 핵심 접근 경로. GTX-B 재정구간 공정률 5.7%는 15주 연속 갱신 없음<span class="tag uncertain">15주 연속 미확인</span>.</td>
+    </tr>
+    <tr>
+      <td>인덕원(GTX-C)</td>
+      <td>이번 주 인덕원역 관련 새 소식은 확인되지 않았습니다. GTX-C는 공사비 갈등이 해소되며 시공사 현장 준비 작업 착수, 금융권 자금 조달 절차 재개가 보도됐으나 인덕원 구간 세부 공정은 확인되지 않았습니다<span class="tag uncertain">인덕원 구간 미확인</span>.</td>
+    </tr>
+    <tr>
+      <td>태릉입구</td>
+      <td>이번 주 추가 검색에서도 새 소식은 확인되지 않았습니다. 기존 확인 정보(태릉우성 재건축 정비구역 지정)가 그대로 유지됩니다.</td>
+    </tr>
+    <tr>
+      <td>고양(GTX-A)</td>
+      <td>삼성역 무정차 통과 개통이 "내년 상반기(2027년 상반기)"로 재차 지연됐다는 11/3 보도가 확인되는 한편, 다른 자료는 전 구간 개통을 2028년으로 제시해 출처 간 불일치가 여전합니다<span class="tag uncertain">개통 목표 출처 간 불일치</span>. 서울시·국토부는 철근 누락 보강 비용 책임을 두고 입장 대립 중입니다. 창릉역(고양창릉지구) 관련 신규 소식은 확인되지 않았습니다.</td>
+    </tr>
+  </table>
+  <p><b>전세·입주물량:</b> 2026년 전국 입주물량 추정치가 기관별로 또 갈립니다 — 직방 17만2,270가구(전년比 -28%), 부동산R114 21만387가구(-25%)로 편차가 있습니다<span class="tag uncertain">기관별 수치 편차 큼</span>. 서울은 KB 기준 2026년 1만6,575세대로 2025년의 절반 수준이라는 분석이 확인됐습니다. 서울 평균 전세는 9월 기준 약 6.4억원, 월세는 164만원이며, KB 서울 아파트 월세지수는 2025년 12월 131.2로 통계 작성 이래 최고치를 기록한 뒤 상승이 이어지는 모습입니다. 서울 아파트 전세가율 최신 수치는 이번 검색에서도 확인하지 못했습니다<span class="tag uncertain">서울 전세가율 최신 수치 미확인, 10주 연속</span>.</p>
+</section>
+
+<section id="s5">
+  <h2><span class="num">05</span> 반도체·빅테크 메모</h2>
+  <p>삼성전자와 SK하이닉스의 2027년 합산 영업이익이 1,000조원을 넘어설 것이라는 전망이 보도됐습니다<span class="tag uncertain">전망치, 1차 자료 대조 필요</span>. 시장조사업체 트렌드포스는 2027년 HBM 평균판매가격(ASP)이 2026년보다 약 122% 급등할 것으로 전망했고, 삼성전자·SK하이닉스는 엔비디아 등과 HBM4 공급·가격 협상을 마쳤다고 전해집니다. HBM 시장 점유율은 SK하이닉스가 약 62%로 선두를 유지하고, 마이크론이 2위로 올라섰다는 분석도 확인됐습니다(2차 보도 경유)<span class="tag uncertain">점유율 수치 2차 경유</span>. 삼성전자는 평택에서 HBM4 양산에 들어갔고 엔비디아 차세대 '루빈' 플랫폼 공급사로 선정됐다는 보도도 있습니다. 엔비디아 측은 반도체 기판 공급망을 5년 단위로 장기 구축하겠다는 계획을 밝혀, HBM·AI 반도체 수요 사이클을 더 긴 호흡으로 보고 있다는 신호로 해석됩니다. 다만 이 모든 수치는 2차 보도 경유 전망치가 많아, 실제 실적 발표(1~4분기 컨퍼런스콜)로 재확인이 필요합니다.</p>
+</section>
+
+<section id="s6">
+  <h2><span class="num">06</span> RIA 대기예수금 배치 확인 (성장 7 : 안전 3)</h2>
+  <p class="sub">약 1,600만원, RIA 계좌 내 — 국내 주식형 ETF/펀드 + 예탁금(현금)으로만 구성. 15주째 이월 중이던 항목이나, 이번 주 핵심 변수(금통위 결과)가 확인되어 재검토 시점입니다(이미 실행하셨다면 다음 호부터 본 섹션은 생략됩니다).</p>
+  <div class="allocation">
+    <div class="alloc-card">
+      <h3>성장(주식) · 1,120만</h3>
+      <div class="amt">70%</div>
+      <ul>
+        <li>국내 대표지수 ETF — 800만</li>
+        <li>국내 저변동·고배당 ETF — 320만 (방어형 주식이 '보험' 역할 대체)</li>
+      </ul>
+    </div>
+    <div class="alloc-card">
+      <h3>안전 · 480만</h3>
+      <div class="amt">30%</div>
+      <ul>
+        <li>예탁금(현금) — 480만 전액</li>
+        <li>위기방어·저점매수 실탄 용도</li>
+      </ul>
+    </div>
+  </div>
+  <p>RIA 계좌는 국내 상장 주식 + 국내 주식 비중 80%↑ ETF/펀드 + 현금(예탁금)만 편입 가능해, 금·채권·초단기채·해외지수 ETF는 애초에 대상이 아닙니다. 지난 15주간 배치를 미뤄온 핵심 이유였던 "금통위 결과 미확인"이 이번 호에서 해소됐고, 코스피도 12월 들어 5거래일 연속 상승 흐름을 보이고 있습니다. 다만 기준금리 인상 직후는 밸류에이션 재평가 변동성이 커질 수 있는 구간이므로, 한 번에 전액을 투입하기보다 기존 원칙대로 1차 분할 매수 후 추이를 보는 접근이 합리적입니다. 안전 480만(현금)은 이런 재평가 구간에서도 그 자체로 손실을 키우지 않는 자산이라는 점에서 역할을 계속합니다. 진짜 보험(금현물, 장기국채)은 여전히 RIA 밖 계좌에서 별도로 쌓는 구조를 유지합니다.</p>
+  <div class="note-box">참고: 금 등 원자재는 RIA 안에서 투자 대상이 아니므로, 위 배치는 RIA 내부 규정에 한정된 자산군 구성입니다. 특정 ETF·종목의 매수 시점을 지시하는 내용이 아니라 배치 비중의 재검토 시점을 알리는 체크리스트입니다.</div>
+</section>
+
+<section id="s7">
+  <h2><span class="num">07</span> 이번 주 할 일</h2>
+  <ul class="checklist">
+    <li>RIA 대기예수금 1,600만원 배치 실행 여부 최종 결정(금통위 결과 확인됨, 15주 연속 이월 중 — 1차 분할 매수 원칙 유지 권장)</li>
+    <li>코스피 12/1~5 정확한 공식 종가(KRX 정보데이터시스템), 美 12/9~10 FOMC 결과 발표 즉시 한국은행·연준 1차 자료로 확인</li>
+    <li>다산 생활권 기준 별내역 환승센터 공정 현황(LH, 2028년 3월 목표)과 갈매역 GTX-B 정차 확정 여부를 국토교통부·남양주시 1차 공시로 대조</li>
+  </ul>
+</section>
+
+<section id="s8">
+  <h2><span class="num">08</span> 한 줄 학습 포인트</h2>
+  <div class="quote">
+    "주식시장은 조급한 사람의 돈을 인내심 있는 사람에게 옮겨주는 장치다."
+    <span class="attr">— 워런 버핏(Warren Buffett)</span>
+  </div>
+  <p>15주 동안 "금통위 결과를 먼저 확인한 뒤 배치하자"는 원칙을 지켜온 끝에, 이번 주 드디어 그 결과(3.25% 인상)가 확인됐습니다. 기다림 자체가 손실을 의미하지는 않았습니다 — 그 사이 안전 슬리브의 현금 480만원은 그대로 보존됐고, 성장 슬리브를 섣불리 먼저 넣었다면 11월 코스피 급락 구간을 그대로 맞았을 수도 있습니다. 이제 변수가 확인된 만큼, 조급하게 전액을 투입하기보다 원래 세운 분할 매수 규칙을 그대로 따르는 것이 이번 학습 포인트를 실행에 옮기는 방법입니다.</p>
+</section>
+
+<footer>
+  본 브리프는 교육·정보 제공 목적의 개인 리서치 노트이며, 작성자는 라이선스를 보유한 투자자문업자가 아닙니다. 특정 종목·ETF·부동산의 매수/매도를 권유하지 않으며, 본문의 수치·목표가·전망치는 예시 및 참고 자료로 실제 수치와 다를 수 있습니다(특히 이번 호의 코스피 12/1~5 정확한 공식 종가(미확인), 美 12/9~10 FOMC 결과(발행 시점까지 미발표) 및 인상 확률(매체별 85~98% 편차), 美 2026년 11월 CPI·고용(2025년 자료와 혼재되어 미확인), 美 장단기금리차(계산치, 1차 FRED 자료 대조 필요), 다산 GTX-B 재정구간 공정률(15주 연속 미확인), 갈매역 GTX-B 정차 확정 여부(미확정), GTX-A 삼성역 개통 목표(출처 간 2027년 상반기 vs 2028년 불일치), 2026년 전국·서울 입주물량(기관별 편차), 서울 전세가율 최신 수치(10주 연속 미확인), 삼성전자·SK하이닉스 2027년 영업이익 전망 및 HBM 시장 점유율(2차 보도 경유)은 모두 미확인·불확실 표기 대상입니다). 실제 투자·대출·세무 의사결정 전에는 반드시 증권사, 은행, 세무 전문가와 직접 상담하시기 바라며, 투자의 최종 책임은 본인에게 있습니다.
+</footer>
+
+</div>
+</body>
+</html>
