@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Private Wealth Brief · Vol.22</title>
+<style>
+  :root{
+    --bg:#faf7f2;
+    --paper:#ffffff;
+    --ink:#1f1c18;
+    --ink-soft:#54504a;
+    --line:#e6e0d6;
+    --accent:#8a5a3b;
+    --accent-soft:#f1e6d8;
+    --good:#3d6b4f;
+    --warn:#a3552b;
+    --tag-bg:#efe9de;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Noto Serif KR","Georgia",serif;
+    line-height:1.62;
+    padding:0 0 64px 0;
+  }
+  .wrap{
+    max-width:720px;
+    margin:0 auto;
+    padding:40px 24px 0 24px;
+  }
+  header.masthead{
+    border-bottom:2px solid var(--ink);
+    padding-bottom:18px;
+    margin-bottom:28px;
+  }
+  .kicker{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin-bottom:8px;
+  }
+  h1{
+    font-size:26px;
+    line-height:1.3;
+    margin:0 0 10px 0;
+    font-weight:700;
+  }
+  .meta{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .headline-box{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-left:4px solid var(--accent);
+    padding:16px 18px;
+    margin-bottom:32px;
+    font-size:15px;
+    color:var(--ink);
+  }
+  .headline-box b{color:var(--accent);}
+  section{margin-bottom:34px;}
+  h2{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:13px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--ink);
+    border-bottom:1px solid var(--line);
+    padding-bottom:8px;
+    margin:0 0 16px 0;
+    display:flex;
+    align-items:baseline;
+    gap:8px;
+  }
+  h2 .num{color:var(--accent); font-weight:700;}
+  p{margin:0 0 12px 0; font-size:15px;}
+  .sub{font-size:13px; color:var(--ink-soft); margin-top:-6px; margin-bottom:14px; font-family:"Helvetica Neue",Arial,sans-serif;}
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:13px;
+    margin-bottom:10px;
+    background:var(--paper);
+  }
+  th,td{
+    text-align:left;
+    padding:9px 10px;
+    border-bottom:1px solid var(--line);
+    vertical-align:top;
+  }
+  th{
+    font-size:11px;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    font-weight:600;
+    border-bottom:1.5px solid var(--ink);
+  }
+  td.num{font-variant-numeric:tabular-nums; white-space:nowrap;}
+  .src{font-size:11px; color:#8a8378;}
+  .tag{
+    display:inline-block;
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:10.5px;
+    padding:2px 8px;
+    border-radius:10px;
+    background:var(--tag-bg);
+    color:var(--ink-soft);
+    margin-left:6px;
+  }
+  .tag.uncertain{background:#f6e6d8; color:var(--warn);}
+  .tag.good{background:#e3ede6; color:var(--good);}
+  .quadrant{
+    background:var(--paper);
+    border:1px solid var(--line);
+    padding:16px 18px;
+    margin-bottom:12px;
+  }
+  .quadrant .label{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:12px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin-bottom:6px;
+    font-weight:700;
+  }
+  ul{margin:0 0 12px 0; padding-left:20px;}
+  li{margin-bottom:6px; font-size:15px;}
+  .checklist{list-style:none; padding-left:0;}
+  .checklist li{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:10px 12px;
+    margin-bottom:8px;
+    font-size:14px;
+    display:flex;
+    gap:10px;
+  }
+  .checklist li::before{
+    content:"☐";
+    color:var(--accent);
+    font-size:16px;
+    flex-shrink:0;
+  }
+  .allocation{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin-bottom:10px;
+  }
+  .alloc-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    padding:14px 16px;
+  }
+  .alloc-card h3{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:12px;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    margin:0 0 8px 0;
+    color:var(--ink-soft);
+  }
+  .alloc-card .amt{font-size:20px; font-weight:700; margin-bottom:8px; font-family:"Helvetica Neue",Arial,sans-serif;}
+  .alloc-card ul{margin:0; padding-left:16px; font-family:"Helvetica Neue",Arial,sans-serif; font-size:12.5px; color:var(--ink-soft);}
+  .alloc-card li{margin-bottom:4px;}
+  .note-box{
+    background:var(--accent-soft);
+    border:1px solid var(--line);
+    padding:10px 14px;
+    font-size:13px;
+    color:var(--ink-soft);
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    margin-top:10px;
+  }
+  .quote{
+    font-style:italic;
+    border-left:3px solid var(--accent);
+    padding:6px 0 6px 16px;
+    color:var(--ink-soft);
+    font-size:14.5px;
+  }
+  .quote .attr{
+    display:block;
+    font-style:normal;
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:11.5px;
+    color:var(--accent);
+    margin-top:6px;
+  }
+  footer{
+    border-top:2px solid var(--ink);
+    padding-top:16px;
+    margin-top:40px;
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:11.5px;
+    color:var(--ink-soft);
+    line-height:1.7;
+  }
+  @media (max-width:480px){
+    .allocation{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <div class="kicker">Private Wealth Brief · 개인 리서치 노트</div>
+  <h1>2026년 12월 둘째 주 — 美 연준이 12/9 FOMC에서 기준금리를 3.75~4.00%→4.00~4.25%로 0.25%p 인상(12-0 만장일치, 9월 인상 이후 두 번째)했고, 점도표는 18명 중 17명이 내년 2회 이상 추가 인상을 예상했습니다. 그런데 바로 직전(12/4) 발표된 11월 美 비농업고용은 7월 이후 첫 감소(-6,000명, 전망 +9만 큰 미스)를 기록해, "고용은 꺾이는데 연준은 더 올린다"는 디커플링이 이번 주 핵심 변수로 떠올랐습니다. 코스피는 FOMC 경계감에 12/9 하락했다가 12/10 반도체 강세를 타고 +1.7% 반등, 5,300선을 회복했습니다.</h1>
+  <div class="meta">
+    <span>Vol.22</span>
+    <span>발행일 2026-12-13</span>
+    <span>읽는 시간 약 2~3분</span>
+  </div>
+</header>
+
+<div class="headline-box">
+  <b>이번 주 한 줄:</b> 美 연준이 12/9 FOMC에서 기준금리를 4.00~4.25%로 0.25%p 인상했습니다(12-0 만장일치, 연준 1차 자료 확인)<span class="tag good">1차 자료 확인</span>. 그런데 같은 주 더 일찍 나온 11월 고용지표(12/4 발표, BLS)는 비농업고용이 7월 이후 처음으로 줄었다는(-6,000명, 전망 +9만) 서프라이즈를 보였고, 9~10월분도 합계 7만8,000명 하향 수정됐습니다. 실업률은 오히려 4.1%→4.0%로 내려갔습니다. 즉 "고용시장 균열 신호"와 "연준의 매파적 인상+내년 2회 이상 추가 인상 점도표"가 같은 주에 동시에 확인된 특이한 조합입니다. 11월 美 CPI(12/10 발표)는 헤드라인 3.7%(전월대비 -0.1%, 6월 이후 첫 하락, 유가 하락 영향)였지만 근원은 2.9%로 9월(2.6%)보다 올랐습니다<span class="tag good">1차 자료 확인(BLS)</span>. 코스피는 FOMC 경계감으로 12/9 하락했다가 12/10 美 반도체주 강세(필라델피아반도체지수 +3.29%)에 힘입어 +1.7% 반등하며 5,300선을 회복했습니다<span class="tag uncertain">정확한 종가 교차확인 필요</span>. 원/달러는 12월 초 1,314원(2년2개월래 최저, 12/4)까지 내려간 뒤 1,325원대로 되오르는 등 출처별 수치 편차가 있어 레인지 추정에 그칩니다<span class="tag uncertain">출처 간 편차</span>.
+</div>
+
+<section id="s1">
+  <h2><span class="num">01</span> 거시 스냅샷</h2>
+  <p class="sub">모든 수치는 검색 시점(2026-12-13) 기준 참고용 스냅샷이며, 향후 발표치로 갱신될 수 있습니다.</p>
+  <table>
+    <tr><th>지표</th><th>현재값</th><th>코멘트</th></tr>
+    <tr>
+      <td>미 기준금리(FF)</td>
+      <td class="num">4.00~4.25%<br>(12/9 0.25%p 인상)<span class="tag good">확인됨</span></td>
+      <td>12-0 만장일치. 9월 인상(3.75~4.00%) → 10월 동결 → 12/9 재인상으로 이어지는 흐름입니다. 점도표상 18명 중 17명이 내년 2회 이상 추가 인상을 예상해, 매파적 기조가 뚜렷합니다.</td>
+    </tr>
+    <tr>
+      <td>한국 기준금리</td>
+      <td class="num">3.25%<br>(변동 없음, 11/26 인상 유지)</td>
+      <td>12월 금통위 일정은 이번 검색에서 확인되지 않았습니다(통상 연 마지막 회의는 11월이었던 것으로 추정). 다음 결정은 2027년 1월경으로 추정되나 공식 일정 확인이 필요합니다<span class="tag uncertain">다음 회의 일정 미확인</span>.</td>
+    </tr>
+    <tr>
+      <td>美 11월 비농업고용</td>
+      <td class="num">-6,000명<br>(전망 +9만)<span class="tag good">BLS 확인</span></td>
+      <td>7월 이후 첫 월간 감소. 9·10월 합계 7만8,000명 하향 수정. 실업률은 4.1%→4.0%(예상보다 낮음), 시간당임금 +0.2%MoM·+3.0%YoY. 발표(12/4) 이후에도 12/9 인상 전망은 유지됐습니다.</td>
+    </tr>
+    <tr>
+      <td>美 CPI(11월)</td>
+      <td class="num">헤드라인 3.7%YoY<br>근원 2.9%YoY<span class="tag good">BLS 확인</span></td>
+      <td>헤드라인은 전월대비 -0.1%(6월 이후 첫 하락, 에너지 -4.6%·휘발유 -8.6% 주도). 근원은 9월 2.6%→2.9%로 오히려 상승, 전월대비 +0.2%. 다음 발표(12월분)는 2027년 1월 13일입니다.</td>
+    </tr>
+    <tr>
+      <td>美 장단기금리차(10Y-2Y)</td>
+      <td class="num">12/9 약 +14bp<br>(12/7 +22bp→12/8 +18bp)<span class="tag good">FRED 확인</span></td>
+      <td>FOMC를 앞두고 열흘도 안 되는 기간에 22bp→14bp로 플래트닝이 재진행 중입니다. 역전(음수)까지는 거리가 있으나, 고용 둔화 신호와 겹쳐 성장 둔화 경계 신호로 주시할 지표입니다.</td>
+    </tr>
+    <tr>
+      <td>코스피</td>
+      <td class="num">12/9 하락 → 12/10 +1.7%<br>5,300선 회복</td>
+      <td>FOMC 경계감에 12/9 1%대 하락했다가, 매파적 결과가 이미 시장에 반영돼 있었다는 해석과 美 반도체주 강세(필라델피아반도체지수 +3.29%)에 힘입어 12/10 반등. 정확한 공식 종가는 2차 보도만 확인돼 KRX 1차 자료 대조가 필요합니다<span class="tag uncertain">정확한 종가 미확인</span>.</td>
+    </tr>
+    <tr>
+      <td>원/달러</td>
+      <td class="num">12월 초 1,314~1,335원대<span class="tag uncertain">편차 큼</span></td>
+      <td>12/4 장중 1,314원대(2년2개월래 최저) 기록 후 12월 중순 1,325.8원까지 반등했다가 재반락했다는 보도가 있으나, 출처 간 날짜·수치가 엇갈려 정확한 레인지는 확정하기 어렵습니다.</td>
+    </tr>
+  </table>
+</section>
+
+<section id="s2">
+  <h2><span class="num">02</span> 국면 판단 — 성장×물가 4사분면</h2>
+  <div class="quadrant">
+    <div class="label">현재 위치 추정</div>
+    <p>美 쪽에서 "성장 둔화 신호(고용 감소·장단기금리차 플래트닝)"와 "물가 고착+매파적 긴축 지속"이 같은 주에 동시에 확인되며, 전형적인 리플레이션 국면에서 <b>스태그플레이션 경계 국면</b>으로 한 칸 이동했을 가능성을 시사합니다. 韓은 11/26 인상 이후 추가 변화 없이 같은 국면의 연장선에 있습니다.</p>
+  </div>
+  <p>이번 주 가장 눈에 띄는 변화는 디커플링입니다. 11월 고용이 7월 이후 처음 줄고 9·10월분까지 하향 수정됐는데도, 연준은 닷새 뒤 금리를 또 올리고 내년 2회 이상 추가 인상을 예고했습니다. 이는 연준이 물가(근원 CPI 2.9%로 재상승)를 고용보다 우선순위에 두고 있다는 신호로 읽을 수 있습니다. 동시에 10Y-2Y 금리차가 열흘 만에 22bp→14bp로 좁혀진 점은 채권시장이 향후 성장 둔화를 선제적으로 가격에 반영하기 시작했다는 뜻일 수 있습니다. 코스피가 FOMC 직후 반도체 랠리로 반등한 것은 이 국면 판단과 다소 어긋나 보이지만, AI/HBM 사이클이라는 개별 산업 모멘텀이 매크로 경계감을 일시적으로 덮은 것으로 해석하는 편이 합리적입니다.</p>
+  <p><b>계좌별 함의:</b> RIA 계좌는 국내 상장 주식 + 국내 주식형 ETF/펀드(국내 비중 80%↑) + 예탁금(현금)으로만 투자 대상이 제한됩니다. 반도체 랠리는 국내 대표지수 슬리브(800만)에 우호적이지만, 고용 둔화 신호가 쌓이는 국면에서는 밸류에이션 재평가 변동성이 커질 수 있어 분할 매수 원칙을 유지하는 편이 합리적입니다. 저변동·고배당 슬리브(320만)의 "방어형 주식" 역할과 예탁금(현금) 480만의 전술적 가치는 이런 혼재 국면에서 오히려 더 커집니다. 금·장기국채 같은 진짜 보험 자산은 이번 주도 RIA 밖 계좌에서만 쌓는 구조를 유지합니다.</p>
+</section>
+
+<section id="s3">
+  <h2><span class="num">03</span> 환(FX) 코멘트</h2>
+  <p>한·미 기준금리차는 12/9 美 인상으로 韓 3.25% vs 美 4.00~4.25%로 다시 0.75~1.00%p 벌어졌습니다. 통상 이런 금리차 확대는 원화 약세 요인이지만, 이번 주 원/달러는 오히려 12/4 장중 2년2개월래 최저(1,314원대)를 기록하는 등 상반된 흐름을 보였습니다. 반도체 수출 호조에 따른 역내 달러 공급, 외국인의 코스피 순매수(반도체주 중심)가 금리차 확대 압력을 상쇄한 것으로 보이나, 이후 1,325원대까지 재반등했다는 보도도 섞여 있어 정확한 방향성 판단은 유보가 필요합니다<span class="tag uncertain">출처 간 편차</span>. 기보유 해외주식 4천만원의 환노출 관점에서는, 원화가 레인지 내에서 강세와 반등을 오가는 구간이라 특별한 환전·헤지 행동보다는 관망이 합리적입니다. RIA 계좌 구조상 신규 해외 자산 매수는 여전히 대상이 아니므로, 이 코멘트는 기보유분 점검용입니다.</p>
+</section>
+
+<section id="s4">
+  <h2><span class="num">04</span> 부동산 데이터 체크 — 관심지역 4곳</h2>
+  <p class="sub">이번 호는 지난 호(Vol.21)의 다산 GTX-B 심화에 이어 4개 지역 전반을 다시 점검합니다. 다음 심화 주제는 사용자와 상의가 필요합니다.</p>
+  <table>
+    <tr><th>지역</th><th>이번 주 신호</th></tr>
+    <tr>
+      <td>다산(GTX-B)</td>
+      <td>GTX-B 재정구간 공정률은 이번 주도 3월 말 기준 5.7%(민자구간 2.7%)에서 갱신되지 않았습니다(16주 연속 미갱신)<span class="tag uncertain">16주 연속 미확인</span>. 다산 자체엔 정차역이 없고 별내역 환승이 핵심 접근 경로라는 지난 호 결론은 그대로 유지됩니다.</td>
+    </tr>
+    <tr>
+      <td>인덕원(GTX-C)</td>
+      <td>이번 주 인덕원역 관련 새 소식은 확인되지 않았습니다.</td>
+    </tr>
+    <tr>
+      <td>태릉입구</td>
+      <td>이번 주 새 소식은 확인되지 않았습니다. 기존 확인 정보(태릉우성 재건축 정비구역 지정)가 그대로 유지됩니다.</td>
+    </tr>
+    <tr>
+      <td>고양(GTX-A)</td>
+      <td>이번 주 새 소식은 확인되지 않았습니다. 삼성역 개통 목표(2027년 상반기 vs 2028년 출처 간 불일치)는 지난 호 기준 그대로입니다.</td>
+    </tr>
+  </table>
+  <p><b>전세·입주물량:</b> 2026년 전국 아파트 입주예정 물량은 부동산R114 집계 기준 약 21만387가구로 전년(27만8,088가구) 대비 24.3% 감소한다는 전망이 재확인됐습니다. 서울 아파트값 주간 상승률은 11월 넷째 주 +0.01%로 6주 연속 둔화되며 거의 보합에 가까워졌고, 강남권은 하락 전환 조짐이 보인다는 분석도 있습니다. 반면 서울 아파트 평균 전세가는 8월 기준 약 6억3,663만원(통계 작성 이래 최고치)으로 보도돼, "매매가는 숨 고르기, 전세가는 계속 오름"이라는 구도가 이어지고 있습니다. 서울 아파트 전세가율 최신 수치는 이번 검색에서도 확인하지 못했습니다(11주 연속 미확인)<span class="tag uncertain">11주 연속 미확인</span>.</p>
+</section>
+
+<section id="s5">
+  <h2><span class="num">05</span> 반도체·빅테크 메모</h2>
+  <p>삼성전자·SK하이닉스가 엔비디아 등과의 HBM4 공급·가격 협상을 마쳤다는 보도(12/2)가 확인됐고, 트렌드포스는 2027년 HBM 평균판매가격(ASP)이 2026년보다 약 122% 급등할 것으로 전망했습니다. 공급 부족이 메모리 업체 쪽에 협상력을 몰아주고 있다는 분석입니다. 엔비디아는 차세대 '루빈 울트라' 플랫폼의 HBM 구성을 12단 HBM4E 중심에서 8단 HBM4E·12단 HBM4·8단 HBM4까지 검토 범위를 넓히고 있다는 보도도 있습니다. 12/9 FOMC 인상 직후 美 필라델피아반도체지수가 3.29% 급등했고, 이 흐름이 12/10 코스피 반도체 대형주 강세·5,300선 회복으로 이어졌습니다. 다만 이 수치들은 대부분 2차 보도·시장조사업체 전망치를 경유한 것으로, 실제 실적 발표(4분기 컨퍼런스콜)로 재확인이 필요합니다<span class="tag uncertain">전망치, 1차 자료 대조 필요</span>.</p>
+</section>
+
+<section id="s6">
+  <h2><span class="num">06</span> 이번 주 할 일</h2>
+  <ul class="checklist">
+    <li>RIA 대기예수금 1,600만원(성장 7:안전 3) 배치 집행 여부 최종 확인 — 금통위·FOMC 결과 모두 확인된 상태이므로, 미집행 시 분할 매수 원칙으로 재검토</li>
+    <li>美 12월 CPI(2027/1/13 발표 예정)·韓 2027년 1월 금통위 일정을 캘린더에 등록해 다음 호에서 추적</li>
+    <li>GTX-B 공정률(16주 연속 미갱신, 국가철도공단)과 서울 전세가율(11주 연속 미확인, r-one.co.kr) 1차 자료 직접 대조</li>
+  </ul>
+</section>
+
+<section id="s7">
+  <h2><span class="num">07</span> 한 줄 학습 포인트</h2>
+  <div class="quote">
+    "경기 순환에서 다음에 무슨 일이 일어날지 아는 것보다, 지금 순환의 어느 위치에 있는지 아는 것이 훨씬 중요하다."
+    <span class="attr">— 레이 달리오(Ray Dalio)</span>
+  </div>
+  <p>이번 주처럼 고용은 꺾이고 금리는 오르는 상반된 신호가 동시에 나올 때, "다음 지표가 어떻게 나올까"를 맞히려는 시도보다 "지금 성장×물가 사분면에서 어디쯔음 있는가"를 가늠하는 쪽이 더 실용적입니다. RIA 성장 슬리브를 분할로 유지하고 현금 슬리브를 보존하는 이번 호의 접근도, 정확한 예측이 아니라 현재 위치에 대한 합리적 추정에 기반한 결정입니다.</p>
+</section>
+
+<footer>
+  본 브리프는 교육·정보 제공 목적의 개인 리서치 노트이며, 작성자는 라이선스를 보유한 투자자문업자가 아닙니다. 특정 종목·ETF·부동산의 매수/매도를 권유하지 않으며, 본문의 수치·전망치는 예시 및 참고 자료로 실제 수치와 다를 수 있습니다(특히 이번 호의 코스피 12/9~12 정확한 공식 종가, 원/달러 정확한 레인지(출처 간 편차), 韓 2027년 1월 금통위 일정, 美 장단기금리차 12/9 이후 값, GTX-B 공정률(16주 연속 미갱신), 서울 전세가율 최신 수치(11주 연속 미확인), GTX-A 삼성역 개통 목표(출처 간 불일치), HBM 시장 전망·점유율(2차 보도 경유)은 모두 미확인·불확실 표기 대상입니다). 실제 투자·대출·세무 의사결정 전에는 반드시 증권사, 은행, 세무 전문가와 직접 상담하시기 바라며, 투자의 최종 책임은 본인에게 있습니다.
+</footer>
+
+</div>
+</body>
+</html>
