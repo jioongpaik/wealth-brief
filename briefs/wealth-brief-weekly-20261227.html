@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Private Wealth Brief · Vol.24</title>
+<style>
+  :root{
+    --bg:#faf7f2;
+    --paper:#ffffff;
+    --ink:#1f1c18;
+    --ink-soft:#54504a;
+    --line:#e6e0d6;
+    --accent:#8a5a3b;
+    --accent-soft:#f1e6d8;
+    --good:#3d6b4f;
+    --warn:#a3552b;
+    --tag-bg:#efe9de;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Noto Serif KR","Georgia",serif;
+    line-height:1.62;
+    padding:0 0 64px 0;
+  }
+  .wrap{
+    max-width:720px;
+    margin:0 auto;
+    padding:40px 24px 0 24px;
+  }
+  header.masthead{
+    border-bottom:2px solid var(--ink);
+    padding-bottom:18px;
+    margin-bottom:28px;
+  }
+  .kicker{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin-bottom:8px;
+  }
+  h1{
+    font-size:26px;
+    line-height:1.3;
+    margin:0 0 10px 0;
+    font-weight:700;
+  }
+  .meta{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .headline-box{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-left:4px solid var(--accent);
+    padding:16px 18px;
+    margin-bottom:32px;
+    font-size:15px;
+    color:var(--ink);
+  }
+  .headline-box b{color:var(--accent);}
+  section{margin-bottom:34px;}
+  h2{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:13px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--ink);
+    border-bottom:1px solid var(--line);
+    padding-bottom:8px;
+    margin:0 0 16px 0;
+    display:flex;
+    align-items:baseline;
+    gap:8px;
+  }
+  h2 .num{color:var(--accent); font-weight:700;}
+  p{margin:0 0 12px 0; font-size:15px;}
+  .sub{font-size:13px; color:var(--ink-soft); margin-top:-6px; margin-bottom:14px; font-family:"Helvetica Neue",Arial,sans-serif;}
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:13px;
+    margin-bottom:10px;
+    background:var(--paper);
+  }
+  th,td{
+    text-align:left;
+    padding:9px 10px;
+    border-bottom:1px solid var(--line);
+    vertical-align:top;
+  }
+  th{
+    font-size:11px;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    font-weight:600;
+    border-bottom:1.5px solid var(--ink);
+  }
+  td.num{font-variant-numeric:tabular-nums; white-space:nowrap;}
+  .src{font-size:11px; color:#8a8378;}
+  .tag{
+    display:inline-block;
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:10.5px;
+    padding:2px 8px;
+    border-radius:10px;
+    background:var(--tag-bg);
+    color:var(--ink-soft);
+    margin-left:6px;
+  }
+  .tag.uncertain{background:#f6e6d8; color:var(--warn);}
+  .tag.good{background:#e3ede6; color:var(--good);}
+  .quadrant{
+    background:var(--paper);
+    border:1px solid var(--line);
+    padding:16px 18px;
+    margin-bottom:12px;
+  }
+  .quadrant .label{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:12px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin-bottom:6px;
+    font-weight:700;
+  }
+  ul{margin:0 0 12px 0; padding-left:20px;}
+  li{margin-bottom:6px; font-size:15px;}
+  .checklist{list-style:none; padding-left:0;}
+  .checklist li{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:10px 12px;
+    margin-bottom:8px;
+    font-size:14px;
+    display:flex;
+    gap:10px;
+  }
+  .checklist li::before{
+    content:"☐";
+    color:var(--accent);
+    font-size:16px;
+    flex-shrink:0;
+  }
+  .allocation{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin-bottom:10px;
+  }
+  .alloc-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    padding:14px 16px;
+  }
+  .alloc-card h3{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:12px;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    margin:0 0 8px 0;
+    color:var(--ink-soft);
+  }
+  .alloc-card .amt{font-size:20px; font-weight:700; margin-bottom:8px; font-family:"Helvetica Neue",Arial,sans-serif;}
+  .alloc-card ul{margin:0; padding-left:16px; font-family:"Helvetica Neue",Arial,sans-serif; font-size:12.5px; color:var(--ink-soft);}
+  .alloc-card li{margin-bottom:4px;}
+  .note-box{
+    background:var(--accent-soft);
+    border:1px solid var(--line);
+    padding:10px 14px;
+    font-size:13px;
+    color:var(--ink-soft);
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    margin-top:10px;
+  }
+  .quote{
+    font-style:italic;
+    border-left:3px solid var(--accent);
+    padding:6px 0 6px 16px;
+    color:var(--ink-soft);
+    font-size:14.5px;
+  }
+  .quote .attr{
+    display:block;
+    font-style:normal;
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:11.5px;
+    color:var(--accent);
+    margin-top:6px;
+  }
+  footer{
+    border-top:2px solid var(--ink);
+    padding-top:16px;
+    margin-top:40px;
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:11.5px;
+    color:var(--ink-soft);
+    line-height:1.7;
+  }
+  @media (max-width:480px){
+    .allocation{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <div class="kicker">Private Wealth Brief · 개인 리서치 노트</div>
+  <h1>2026년 12월 다섯째 주 — 코스피가 12/16 저점(5,039.69) 이후 회복세를 이어가며 12/24 5,246.43으로 마감했고, 원/달러도 같은 기간 고점(1,356.7원)에서 1,335.4원까지 되돌렸습니다. 한편 GTX-A 삼성역 철근누락은 "철거·재시공" 대신 "기둥 80개 전부 보강"으로 가닥이 잡혔지만, 전 구간 정상 개통은 당초 목표보다 지연이 불가피해졌습니다.</h1>
+  <div class="meta">
+    <span>Vol.24</span>
+    <span>발행일 2026-12-27</span>
+    <span>읽는 시간 약 2~3분</span>
+  </div>
+</header>
+
+<div class="headline-box">
+  <b>이번 주 한 줄:</b> 코스피는 12/24 기관 1조7,874억원 순매수(개인 1조4,817억원·외국인 3,065억원 순매도)에 힘입어 전일 대비 +0.44%(+22.99p) 오른 5,246.43으로 마감했습니다. 지난 호에서 확인한 12/16 저점(5,039.69) 대비로는 약 200p 되돌린 셈입니다<span class="tag good">기관 집계 확인</span>. 12/25(성탄절, 휴장)·12/26 종가는 이번 검색에서 확인되지 않았습니다<span class="tag uncertain">12/25~26 미확인</span>. 원/달러도 12/24 전일 대비 3.5원 내린 1,335.4원으로, 지난 호 고점(1,356.7원) 대비 뚜렷하게 되돌림한 흐름이 이어졌습니다. 美(4.00~4.25%)·韓(3.25%) 기준금리는 변동이 없었고, 韓 11월 CPI는 2.7%로 둔화(목표 2.0%는 여전히 상회)했습니다. 가장 눈에 띄는 변화는 GTX-A 삼성역 철근누락 처리 방향이 12/21 "기둥 80개 전부 보강"으로 확정된 점으로, 전 구간 정상 개통이 당초(2028년 말) 목표보다 더 밀릴 가능성이 커졌습니다.
+</div>
+
+<section id="s1">
+  <h2><span class="num">01</span> 거시 스냅샷</h2>
+  <p class="sub">모든 수치는 검색 시점(2026-12-27) 기준 참고용 스냅샷이며, 향후 발표치로 갱신될 수 있습니다.</p>
+  <table>
+    <tr><th>지표</th><th>현재값</th><th>코멘트</th></tr>
+    <tr>
+      <td>미 기준금리(FF)</td>
+      <td class="num">4.00~4.25%<br>(변동 없음)<span class="tag good">확인됨</span></td>
+      <td>12/9 FOMC 인상 이후 변동 없음. 12월 점도표 중간값은 2027년 말 4.6%로 추가 인상 두 차례를 시사하며(18명 중 9명 2회, 8명 3회, 인하 전망은 1명뿐), 다음 FOMC는 2027년 1월 26~27일경으로 추정됩니다<span class="tag uncertain">정확한 날짜 미확정, 블로그 정리 자료 기준</span>.</td>
+    </tr>
+    <tr>
+      <td>한국 기준금리</td>
+      <td class="num">3.25%<br>(변동 없음)</td>
+      <td>11/26 금통위 인상 수준 그대로입니다. 2027년 첫 금통위는 1월 14일(둘째 목요일)로 공식 확정됐습니다<span class="tag good">한은 의결 확인</span>. 한은은 오늘(12/27) '2027년 통화신용정책 운영방향'을 발표할 예정이나, 발표 시점상 본문 내용은 이번 검색에서 확인하지 못했습니다<span class="tag uncertain">발표 예정, 본문 미확인</span>. 작년판이 "추가 인하 여부 결정"으로 썼다가 실제로는 세 차례 인상으로 간 전례가 있어, 이번 문구가 추가 인상 가능성을 어떻게 담을지가 다음 호 확인 포인트입니다.</td>
+    </tr>
+    <tr>
+      <td>韓 CPI(11월)</td>
+      <td class="num">2.7%YoY<span class="tag uncertain">둔화세, 목표 상회 지속</span></td>
+      <td>목표치(2.0%)는 여전히 웃돌지만 전월 대비 둔화 흐름으로 보도됩니다. 2027년 CPI 전망치(한은, 2.4%)와의 격차가 좁혀지는지가 1월 금통위 전까지 관전 포인트입니다.</td>
+    </tr>
+    <tr>
+      <td>코스피</td>
+      <td class="num">12/24 종가 5,246.43<br>(+0.44%, +22.99p)<span class="tag good">기관 집계 확인</span></td>
+      <td>12/16 저점(5,039.69) 이후 회복세, 12/24엔 기관 1.78조원 순매수가 주도(개인 1.48조·외국인 3,065억 순매도, 거래대금은 전일 대비 19.1% 감소). 12/17~23 구간별 종가와 12/25(휴장)·12/26 종가는 확인되지 않았습니다<span class="tag uncertain">12/17~23, 12/26 미확인</span>.</td>
+    </tr>
+    <tr>
+      <td>원/달러</td>
+      <td class="num">12/24 종가 1,335.4원<br>(-3.5원)<span class="tag good">1차 보도성</span></td>
+      <td>지난 호 고점(1,350~1,357원) 대비 되돌림이 이어지는 흐름. 12/22 전망 보도는 연말까지 1,330~1,360원 박스권을 제시했습니다. 12/25~26 종가는 확인되지 않았습니다<span class="tag uncertain">12/25~26 미확인</span>.</td>
+    </tr>
+    <tr>
+      <td>美 장단기금리차(10Y-2Y)</td>
+      <td class="num">약 +13~17bp<br>(12월 중순 기준, 2년래 최저권)<span class="tag uncertain">연말 종가 미확인</span></td>
+      <td>12/14 기준 2년물 4.734%·10년물 4.860%(스프레드 12.6bp), 12/16 전후로는 17.3bp(2년물 4.70%·10년물 4.87%) 추정치가 혼재합니다. 역전은 아니지만 2024년 12월 이후 가장 좁은 수준으로 좁혀져 있어, 금리 인상 기대가 장단기 전반에 반영되는 과정으로 해석됩니다. 연말 확정치는 다음 호에서 재확인이 필요합니다.</td>
+    </tr>
+  </table>
+</section>
+
+<section id="s2">
+  <h2><span class="num">02</span> 국면 판단 — 성장×물가 4사분면</h2>
+  <div class="quadrant">
+    <div class="label">현재 위치 추정</div>
+    <p>美·韓 정책금리(4.00~4.25%, 3.25%)와 양국 모두의 매파적 전망(美 점도표 2027년 말 4.6%, 韓 운영방향 발표 주목)은 <b>리플레이션(성장 유지+물가 고착) 국면의 연장</b>을 유지합니다. 다만 지난 호의 "이유 불분명한 급락" 이후 코스피·원화가 모두 안정 쪽으로 되돌림한 점은, 그 변동성이 추세 전환보다는 일시적 포지션 청산에 가까웠다는 지난 호의 잠정 판단을 뒷받침하는 쪽입니다.</p>
+  </div>
+  <p>韓 11월 CPI가 2.7%로 둔화했음에도 한은이 오늘 발표할 '2027년 운영방향'이 추가 인상 가능성을 어떻게 담을지가 다음 금통위(1/14)의 방향을 가늠하는 핵심 변수로 남아 있습니다. 작년판 운영방향이 "인하"를 적었다가 실제로는 세 차례 인상으로 갔던 전례를 감안하면, 문구 자체를 과신하기보다는 1월 CPI·고용 등 실제 지표로 재확인하는 접근이 필요합니다. 美 장단기금리차가 2년래 최저권으로 좁혀진 점도, 추가 인상 기대가 시장에 선반영되며 장기금리 상단이 눌리는 신호로 볼 수 있어 당분간 주시할 변수입니다.</p>
+  <p><b>계좌별 함의:</b> RIA 계좌는 국내 상장 주식 + 국내 주식형 ETF/펀드(국내 비중 80%↑) + 예탁금(현금)으로만 투자 대상이 제한됩니다. 이번 주 코스피 반등을 이끈 기관 수급과 삼성전자 D램 가격 인상(4분기 20%) 같은 반도체 펀더멘털 뉴스는 성장 슬리브(국내 대표지수 800만+저변동·고배당 320만)에 우호적 배경이지만, 엔비디아 리더십 공백(아래 05절)처럼 하류 수요의 불확실성도 함께 커지고 있어 반도체 비중이 높은 지수에 대한 분할 매수 원칙은 유지하는 편이 합리적입니다. 안전 슬리브(예탁금 480만)는 장단기금리차 축소 같은 변수가 현실화될 경우의 저점매수 실탄으로 계속 보존합니다.</p>
+</section>
+
+<section id="s3">
+  <h2><span class="num">03</span> 환(FX) 코멘트</h2>
+  <p>원/달러가 지난 호 고점(1,356.7원) 이후 되돌림을 이어가 12/24 1,335.4원으로 마감했습니다. 연말까지 1,330~1,360원 박스권 전망이 우세한 가운데, 기보유 해외주식 4,000만원 포지션 입장에서는 원화가 다시 강세(환율 하락) 쪽으로 움직인 이번 주 흐름이 원화 환산 평가액에는 다소 불리하게 작용했을 것으로 추정됩니다(달러 자산 가치가 원화로 환산 시 줄어드는 효과). 다만 박스권 전망 자체가 방향성보다는 레인지 등락에 가까워, 추세적 환노출 조정보다는 기존 포지션 유지가 합리적입니다. RIA 계좌 구조상 신규 해외 자산 매수는 여전히 대상이 아니므로, 이 코멘트는 기보유분 점검용입니다.</p>
+</section>
+
+<section id="s4">
+  <h2><span class="num">04</span> 부동산 데이터 체크</h2>
+  <p class="sub">이번 호는 GTX-A 삼성역 처리 방향 확정이 가장 비중 있는 뉴스였습니다. 다산 GTX-B 심화는 지난 호(Vol.23)에서 다뤘으며, 다음 심화 주제는 사용자와 상의가 필요합니다.</p>
+  <table>
+    <tr><th>지역</th><th>이번 주 신호</th></tr>
+    <tr>
+      <td>고양(GTX-A)</td>
+      <td>12/21 보도로 정부·서울시가 삼성역 B5층 기둥 80개의 철근누락 처리 방향을 "철거·재시공"이 아닌 "전부 보강"(기존 설계 대비 200% 이상 강도의 강판 보강)으로 확정했습니다. 무정차 통과 목표 시점은 보도마다 내년 4월(경향신문)과 5~6월경(타 매체)으로 엇갈려 있어 불확실합니다<span class="tag uncertain">무정차 통과 시점 보도 불일치</span>. 당초 2028년 말 목표였던 삼성역 전 구간 정상 개통은 지연이 불가피하다는 평가입니다. 설계·시공·감리 전반의 부실이 합동 점검에서 확인돼 국토부가 관련 업체에 영업정지·벌점을, 지연 손실에 대해서는 서울시에 손해배상을 청구할 계획이라는 보도도 있어, 향후 책임 공방이 길어질 가능성이 있습니다. 고양 권역(킨텍스·대곡·운정)은 이미 개통된 구간이라 삼성역 지연의 직접 영향은 제한적입니다.</td>
+    </tr>
+    <tr>
+      <td>안양 인덕원(GTX-C)</td>
+      <td>GTX-C는 2026년 9월 15일 이미 본공사(본착공)에 들어간 상태로(2024년 1월 착공 기념식 이후 약 2년 8개월 만), 이번 주 새로운 소식은 확인되지 않았습니다. 인덕원역 구간만 따로 분리된 일정은 확인되지 않았고, 완공 목표는 2031년으로 유지됩니다.</td>
+    </tr>
+    <tr>
+      <td>다산(GTX-B)</td>
+      <td>지난 호 심화 점검 내용(별내역 환승이 핵심 접근 경로, 노선 전체 공정률 2026년 3월 말 기준 재정구간 5.7%·민자구간 2.7%에서 갱신 공백 지속)에서 이번 주 변동 사항은 확인되지 않았습니다<span class="tag uncertain">공정률 갱신 공백 지속</span>.</td>
+    </tr>
+    <tr>
+      <td>태릉입구</td>
+      <td>이번 주 새 소식은 확인되지 않았습니다. 기존 확인 정보(태릉우성 정비구역 지정·정비계획 고시 완료, 최고 33층·709세대 규모, 추진위원회 승인은 AI 추정 2027년 9월경<span class="tag uncertain">추정치</span>)가 그대로 유지됩니다.</td>
+    </tr>
+  </table>
+  <p><b>전세·매매·입주물량:</b> 한국부동산원 12월 셋째 주(12/21 기준) 조사에서 서울 아파트 매매가는 -0.11%로 4주 연속 하락했고, 전세가는 +0.03%로 98주 연속 상승을 이어갔지만 상승 폭은 전주의 절반으로 줄었습니다. "매매는 조정, 전세는 둔화하며 상승 지속"하는 구도가 이어지는 모습입니다. 2027년 서울 입주물량은 기관별로 차이가 있지만 모두 역대 최저권에 수렴합니다 — 한국부동산원·부동산R114 공동집계 1만7,197호(적정 수요 대비 약 1/3), 부동산R114 단독 1만3,019가구(임대 제외, 올해 대비 24.4%↓, 1990년 이후 최저), 주택산업연구원 등 1만1,349세대(1999년 이후 최저)로 제시됩니다. 4년 내 매수를 목표로 하는 관점에서는, 이 공급 공백이 실거주 매수 시점까지 전세 상방 압력을 뒷받침할 변수로 추정되나, 정비사업 규제 완화·용적률 한시 완화 효과로 물량이 늘 가능성도 함께 열어둘 필요가 있습니다<span class="tag uncertain">변수 유동적</span>.</p>
+</section>
+
+<section id="s5">
+  <h2><span class="num">05</span> 반도체·빅테크 메모</h2>
+  <p>삼성전자가 4분기 D램 가격을 20% 인상했다는 보도(12/7)로 AI 인프라 투자발 메모리 수요가 견조함을 재확인했습니다. SK하이닉스는 엔비디아向 매출 비중이 3분기 기준 약 15%로 집계돼 특정 고객 의존도를 가늠할 수 있는 수치가 나왔습니다. 다만 엔비디아가 차세대 AI 칩에 탑재하는 HBM 용량을 줄이는 방안을 검토 중이라는 보도(12/15)가 있어, AI 메모리 수요가 꺾였다는 뚜렷한 신호는 아직 없다는 단서가 붙긴 했지만 주시할 변수입니다. 배경에는 11/12 젠슨 황 CEO의 갑작스런 사임과 콜레트 크레스 임시 CEO 체제가 있으며, 이사회 의장이 황 CEO의 복귀 계획이 없다고 밝힌 점이 중장기 로드맵과 메모리 발주 계획의 불확실성을 더하는 요인으로 꼽힙니다<span class="tag uncertain">리더십 공백 장기화 여부 불확실</span>. 삼성전자·SK하이닉스의 2027년 1월 4분기 실적 발표 일정은 아직 공시되지 않았으며(작년 패턴상 1월 29일 전후 추정), 다음 호에서 공식 일정을 재확인할 필요가 있습니다<span class="tag uncertain">실적 일정 추정치</span>.</p>
+</section>
+
+<section id="s6">
+  <h2><span class="num">06</span> 이번 주 할 일</h2>
+  <ul class="checklist">
+    <li>코스피 12/17~23 구간별 종가와 12/26 종가, 원/달러 12/25~26 종가를 KRX·서울외국환중개 1차 자료로 직접 대조해 회복 추세의 실제 강도 확인</li>
+    <li>오늘(12/27) 발표되는 한국은행 '2027년 통화신용정책 운영방향' 본문을 직접 확인해 추가 인상 가능성 관련 문구를 1월 14일 금통위 전까지 재해석</li>
+    <li>GTX-A 삼성역 보강공사 진행 상황과 무정차 통과 목표 시점(4월 vs 5~6월, 보도 불일치)을 서울시·국토부 공식 발표로 재확인</li>
+  </ul>
+</section>
+
+<section id="s7">
+  <h2><span class="num">07</span> 한 줄 학습 포인트</h2>
+  <div class="quote">
+    "자신이 이해하지 못하는 것에는 투자하지 마라."
+    <span class="attr">— 피터 린치(Peter Lynch)</span>
+  </div>
+  <p>이번 주 엔비디아의 HBM 용량 축소 검토·리더십 공백이라는 하류 변수가 SK하이닉스·삼성전자의 밸류체인 전반에 걸쳐 있다는 점은, "반도체 외 종목엔 자신 없어 함"이라는 평소 성향을 거꾸로 되짚어볼 계기가 됩니다. 반도체를 잘 안다고 느끼는 영역일수록, 메모리 가격(삼성 D램 +20%)이라는 눈에 보이는 호재와 고객사 리더십 변화라는 눈에 덜 보이는 리스크를 함께 봐야 린치의 원칙에 가까워집니다. RIA 성장 슬리브를 지수 단위로 분산하고 개별 종목 집중을 피하는 이번 호의 접근도 같은 맥락입니다.</p>
+</section>
+
+<footer>
+  본 브리프는 교육·정보 제공 목적의 개인 리서치 노트이며, 작성자는 라이선스를 보유한 투자자문업자가 아닙니다. 특정 종목·ETF·부동산의 매수/매도를 권유하지 않으며, 본문의 수치·전망치는 예시 및 참고 자료로 실제 수치와 다를 수 있습니다(특히 이번 호의 코스피 12/17~23·12/26 종가, 원/달러 12/25~26 종가, 美 장단기금리차 연말 확정치, 2027년 1월 FOMC 정확한 날짜, 韓 2027년 통화신용정책 운영방향 본문 내용, GTX-A 무정차 통과 목표 시점(4월 vs 5~6월 보도 불일치), GTX-B 공정률 갱신 공백 지속 여부, 태릉우성 추진위원회 승인 시점(AI 추정치), 2027년 서울 입주물량(기관별 1.1만~1.7만호로 편차), 반도체 4분기 실적 발표 공식 일정은 모두 미확인·추정 표기 대상입니다). 실제 투자·대출·세무 의사결정 전에는 반드시 증권사, 은행, 세무 전문가와 직접 상담하시기 바라며, 투자의 최종 책임은 본인에게 있습니다.
+</footer>
+
+</div>
+</body>
+</html>
